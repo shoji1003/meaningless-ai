@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>役に立たない判断メーカー</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .box {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 8px;
+      width: 320px;
+      text-align: center;
+    }
+    button {
+      margin-top: 16px;
+      padding: 8px 16px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 14px;
+      min-height: 2em;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>役に立たない判断メーカー</h1>
+    <p>この判断は、あなたの人生に一切影響しません。</p>
+    <button onclick="generate()">判断する</button>
+    <div id="result"></div>
+  </div>
+
+<script>
+  function generate() {
+    const subjects = [
+      "今日は",
+      "今この瞬間",
+      "この判断は",
+      "あなたは",
+      "特に理由はないが"
+    ];
+
+    const actions = [
+      "何もしなくてよい",
+      "深く考える必要はない",
+      "忘れて構わない",
+      "重要ではない",
+      "特に意味はない"
+    ];
+
+    const endings = [
+      "です。",
+      "でしょう。",
+      "と思われます。",
+      "可能性があります。",
+      "らしいです。"
+    ];
+
+    const sentence =
+      subjects[Math.floor(Math.random() * subjects.length)] +
+      actions[Math.floor(Math.random() * actions.length)] +
+      endings[Math.floor(Math.random() * endings.length)];
+
+    document.getElementById("result").textContent = sentence;
+  }
+</script>
+
+</body>
+</html>
